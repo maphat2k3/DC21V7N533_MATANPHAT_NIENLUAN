@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi-vn">
+<head>
+    <title>Liên Hệ</title>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/vnd.microsoft.icon">
+    <link href="images/soup.png" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="#">
+            <img src="images/mpchao.png" id="logo" alt="Logo" height="50">
+        </a>
+        <nav>
+            <a href="trangchu.html">Trang Chủ</a>
+            <a href="tintuc.html">Tin tức</a>
+            <a href="menu.html">Menu</a>
+            <a href="giohang.html">Giỏ hàng</a>
+            <a href="canhan.html">Tài khoản</a>
+            <a href="lienhe.html">Liên hệ</a>
+            <a href="dangnhap.html">Đăng nhập</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Liên Hệ</h1>
+        <p>Nếu bạn có góp ý, vui lòng liên hệ bằng thư điện tử hoặc sử dụng biểu mẫu bên dưới.<br>Xin cảm ơn.</p>
+
+        <form method="post" enctype="application/x-www-form-urlencoded" id="contact-form">
+            <fieldset>
+                <legend>Góp ý</legend>
+                <table>
+                    <tr>
+                        <td><label for="name"><b>Họ tên</b></label></td>
+                        <td><input id="name" type="text" name="name" placeholder="Nhập họ tên" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="email"><b>Email</b></label></td>
+                        <td><input id="email" type="text" name="email" placeholder="Vui lòng nhập email" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="topic"><b>Chủ đề</b></label></td>
+                        <td>
+                            <select id="topic" name="topic" required>
+                                <option value="">-- Chọn một chủ đề --</option>
+                                <option value="sanpham">Về sản phẩm/Dịch vụ</option>
+                                <option value="uudai">Về ưu đãi/Thành viên</option>
+                                <option value="tuyendung">Về tin tuyển dụng</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><label for="details"><b>Nội dung:</b></label></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <textarea id="details" name="details" rows="7" cols="50" placeholder="Nội dung cần liên hệ" required></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" colspan="2">
+                            <input type="submit" value="Gửi">
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+        </form>
+    </main>
+
+    <footer>
+        &#169; 2025 Bản quyền thuộc về MP.
+        <a href="zalo.com">0932865145</a> |
+        <a href="trangchu.html">Về đầu trang</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

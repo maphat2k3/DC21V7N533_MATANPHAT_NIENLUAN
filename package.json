@@ -1,0 +1,22 @@
+{
+  "name": "foodwebsite-backend",
+  "version": "1.0.0",
+  "description": "Backend Server for CT466 Capstone Thesis",
+  "license": "ISC",
+  "author": "Ma Phat",
+  "type": "commonjs",
+  "main": "server.js",
+  "script": {
+    "start": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mysql2": "^3.10.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

@@ -1,0 +1,546 @@
+/* ============================================================
+   1. THIẾT LẬP CƠ BẢN (RESET & GLOBAL)
+   Giúp trang web hiển thị đồng bộ trên mọi trình duyệt
+   ============================================================ */
+* {
+  margin: 0;
+  /* Loại bỏ khoảng cách ngoài mặc định */
+  padding: 0;
+  /* Loại bỏ khoảng cách trong mặc định */
+  box-sizing: border-box;
+  /* Đảm bảo kích thước phần tử bao gồm cả viền và đệm */
+}
+
+body {
+  font-family: Arial, sans-serif;
+  /* Phông chữ chính của trang */
+  background-color: #f7f7f7;
+  /* Màu nền xám nhạt cho toàn bộ trang */
+  color: #333;
+  /* Màu chữ đen xám nhẹ */
+  line-height: 1.6;
+  /* Độ giãn dòng giúp văn bản dễ đọc */
+  font-size: 16px;
+  /* Kích thước chữ cơ bản */
+  /* Luôn hiển thị thanh cuộn dọc để tránh tình trạng layout bị "nhảy" khi đổi trang */
+  overflow-y: scroll;
+}
+
+/* ============================================================
+   2. BỐ CỤC CHÍNH (HEADER, FOOTER, MAIN)
+   ============================================================ */
+header,
+footer {
+  background: #333;
+  /* Nền tối cho đầu và cuối trang */
+  color: white;
+  /* Chữ trắng nổi bật trên nền tối */
+  padding: 10px 20px;
+  /* Khoảng cách đệm trên-dưới 10px, trái-phải 20px */
+  text-align: center;
+  /* Căn giữa nội dung văn bản */
+}
+
+header {
+  display: flex;
+  /* Sử dụng Flexbox để dàn hàng ngang */
+  align-items: center;
+  /* Căn giữa các thành phần theo chiều dọc */
+  justify-content: space-between;
+  /* Đẩy logo sang trái và menu sang phải */
+}
+
+main {
+  max-width: 900px;
+  /* Chiều rộng tối đa của nội dung chính */
+  margin: 30px auto;
+  /* Căn giữa khung nội dung và tạo khoảng cách trên-dưới */
+  background: white;
+  /* Nền trắng cho nội dung để dễ đọc */
+  padding: 30px;
+  /* Khoảng cách đệm bên trong khung nội dung */
+  border-radius: 10px;
+  /* Bo tròn nhẹ 4 góc khung */
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+  /* Tạo bóng đổ nhẹ cho khung nội dung */
+}
+
+footer a {
+  margin: 0 5px;
+  /* Khoảng cách giữa các liên kết dưới chân trang */
+  color: white;
+  /* Màu chữ cho liên kết ở footer */
+}
+
+/* Các tiêu đề (Headings) */
+h1,
+h2,
+h3 {
+  text-align: center;
+  /* Căn giữa các tiêu đề */
+  margin-bottom: 20px;
+  /* Khoảng cách dưới tiêu đề */
+  color: #333;
+}
+
+main h1 {
+  font-size: 32px;
+  /* Kích thước chữ tiêu đề chính */
+  margin-top: 20px;
+}
+
+main h2 {
+  margin: 20px 0 10px;
+  /* Khoảng cách trên và dưới cho tiêu đề phụ */
+  color: #555;
+}
+
+main p {
+  text-align: center;
+  /* Căn giữa đoạn văn bản trong main */
+  margin-bottom: 30px;
+  /* Khoảng cách dưới đoạn văn */
+  color: #666;
+}
+
+/* ============================================================
+   3. THANH ĐIỀU HƯỚNG (NAVIGATION) - CHỮ TRẮNG ĐƠN GIẢN
+   ============================================================ */
+nav a,
+nav button {
+  background: transparent;  /* Đảm bảo không có nền */
+  border: none;             /* Loại bỏ khung viền */
+  color: #ffffff;           /* Chữ màu trắng */
+  padding: 8px 15px;        /* Khoảng cách giữa các chữ */
+  margin-left: 10px;
+  text-decoration: none;    /* Bỏ gạch chân mặc định */
+  font-weight: 500;         /* Độ đậm vừa phải */
+  font-size: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* Hiệu ứng khi di chuột vào */
+nav a:hover,
+nav button:hover {
+  background: transparent;  /* Không hiện khung nền khi hover */
+  color: #ffce00;           /* Đổi sang màu vàng cam nhẹ (hoặc xanh nhạt) để nổi bật trên nền tối */
+  text-decoration: none;    /* Giữ cho giao diện sạch sẽ */
+  opacity: 0.8;             /* Hiệu ứng mờ nhẹ khi chạm vào */
+}
+
+/* Tùy chỉnh riêng cho nút Đăng xuất để dễ nhận diện */
+.logout-btn {
+  color: #ff6b6b !important; /* Màu đỏ nhạt để báo hiệu */
+}
+
+.logout-btn:hover {
+  color: #ff5252 !important;
+  opacity: 1;
+}
+
+/* ============================================================
+   4. PHẦN NHẬP LIỆU & KIỂM TRA LỖI (FORMS & VALIDATION)
+   ============================================================ */
+input:not([type="radio"]),
+select,
+textarea {
+  width: 100%;
+  /* Ô nhập liệu chiếm hết chiều ngang */
+  padding: 10px;
+  /* Độ rộng đệm bên trong ô */
+  margin-top: 5px;
+  /* Khoảng cách trên */
+  margin-bottom: 15px;
+  /* Khoảng cách dưới */
+  border-radius: 6px;
+  /* Bo góc ô nhập liệu */
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Khi ô nhập liệu bị lỗi (Validation báo lỗi từ JavaScript) */
+input.invalid,
+select.invalid {
+  border-color: #dc3545 !important;
+  /* Đổi viền sang màu đỏ */
+  background-color: #fff8f8;
+  /* Nền ô chuyển sang hồng nhạt */
+}
+
+/* Dòng thông báo lỗi (ẩn mặc định) */
+.error-message {
+  color: #dc3545;
+  /* Chữ màu đỏ báo lỗi */
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  display: none;
+  /* Ẩn dòng chữ lỗi này đi */
+}
+
+/* Khi người dùng nhấn vào ô nhập liệu (Focus) */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #007bff;
+  /* Đổi viền sang màu xanh dương */
+  outline: none;
+  /* Bỏ viền mặc định của trình duyệt */
+}
+
+/* Các loại nút bấm chung */
+input[type="submit"],
+input[type="reset"],
+button {
+  background-color: #007bff;
+  /* Màu xanh dương chủ đạo */
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+/* Hiệu ứng hover cho nút bấm */
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button:hover {
+  background-color: #0056b3;
+  /* Xanh đậm hơn khi di chuột */
+}
+
+/* ============================================================
+   5. CÁC NÚT CHỨC NĂNG CRUD (THÊM, SỬA, XÓA)
+   ============================================================ */
+.btn-add {
+  background-color: #28a745 !important;
+}
+
+/* Màu xanh lá: Thêm mới */
+.btn-add:hover {
+  background-color: #218838 !important;
+}
+
+.btn-edit {
+  background-color: #ffc107 !important;
+  color: #212529 !important;
+}
+
+/* Màu vàng: Chỉnh sửa */
+.btn-edit:hover {
+  background-color: #e0a800 !important;
+}
+
+.btn-delete {
+  background-color: #dc3545 !important;
+}
+
+/* Màu đỏ: Xóa bỏ */
+.btn-delete:hover {
+  background-color: #c82333 !important;
+}
+
+/* ============================================================
+   6. DANH SÁCH MÓN ĂN (MENU GRID)
+   ============================================================ */
+.menu {
+  display: grid;
+  /* Sử dụng hệ thống Grid */
+  /* Tự động chia cột tùy theo độ rộng màn hình, mỗi cột tối thiểu 220px */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  /* Khoảng cách giữa các ô sản phẩm */
+  padding: 20px 0;
+}
+
+.item {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hiệu ứng "bay lên" khi di chuột vào món ăn */
+.item:hover {
+  transform: translateY(-5px);
+  /* Nhấc lên 5px */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  /* Giữ tỷ lệ ảnh không bị méo khi cắt theo khung */
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   7. PHẦN HỒ SƠ CÁ NHÂN (PROFILE) - AVATAR HÌNH VUÔNG
+   ============================================================ */
+.profile-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 30px;
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  /* Font chữ hiện đại, sạch sẽ */
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.profile {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+}
+
+/* SỬA TẠI ĐÂY: Avatar Hình Vuông */
+.profile img {
+  width: 140px;  /* Tăng nhẹ kích thước cho cân đối hình vuông */
+  height: 140px;
+  border-radius: 8px; /* Bo góc nhẹ để trông hiện đại, không bị sắc cạnh */
+  object-fit: cover;
+  border: 3px solid #007bff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.details {
+  flex-grow: 1;
+}
+
+.details h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: left;
+  color: #222;
+}
+
+.details p {
+  font-size: 16px;
+  margin-bottom: 6px;
+  text-align: left;
+  color: #555;
+}
+
+.details p span {
+  font-weight: 600;
+  color: #007bff;
+}
+
+/* Nút chỉnh sửa hồ sơ */
+.edit-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 20px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.edit-btn:hover {
+  background-color: #0056b3;
+}
+
+/* --- PHẦN XEM LỊCH TRÌNH TẠI ĐÂY (ĐƠN GIẢN) --- */
+.schedule-link {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+}
+
+.schedule-link a {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #f8f9fa; /* Nền xám rất nhạt */
+  color: #007bff;
+  border: 1px solid #007bff;
+  border-radius: 6px; /* Hình vuông bo góc đồng bộ với avatar */
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.schedule-link a:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+/* ============================================================
+   8. GIỎ HÀNG (CART)
+   ============================================================ */
+.cart {
+  border-top: 2px solid #eee;
+  padding-top: 20px;
+}
+
+#cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Gộp các đường viền lại làm một */
+  margin-top: 20px;
+}
+
+#cart-table thead {
+  background-color: #f8f8f8;
+  /* Nền xám nhạt cho tiêu đề bảng */
+}
+
+#cart-table th,
+#cart-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Nút xóa sản phẩm trong giỏ hàng */
+.remove-btn {
+  padding: 6px 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Các phần tổng tiền và thanh toán */
+#total,
+#checkout-btn {
+  display: inline-block;
+  margin: 20px auto;
+  font-size: 18px;
+}
+
+#checkout-btn {
+  padding: 10px 20px;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#order-message {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 15px;
+  color: rgb(23, 0, 128);
+  /* Chữ màu tím đậm cho thông báo đơn hàng */
+}
+
+.hidden {
+  display: none;
+  /* Lớp dùng để ẩn các phần tử */
+}
+
+/* ============================================================
+    9. BIỂU MẪU LIÊN HỆ & ĐĂNG KÝ (FORMS) - GIỮ BÓNG ĐỔ, XÓA VIỀN
+   ============================================================ */
+#contact-form,
+#register-form,
+#login-form {
+    max-width: 600px;           
+    margin: 40px auto;
+    background-color: #ffffff;  /* Giữ nền trắng để bóng đổ hiện rõ */
+    padding: 30px;
+    border-radius: 12px;        /* Bo góc cho hiện đại */
+    
+    /* GIỮ LẠI BOX SHADOW (BÓNG ĐỔ) */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); 
+    
+    /* XÓA TUYỆT ĐỐI VIỀN ĐEN (BORDER) */
+    border: none !important;    
+    text-align: left;
+}
+
+/* Quan trọng: Xóa viền của thẻ fieldset (thứ gây ra đường kẻ đen trong hình của bạn) */
+#contact-form fieldset,
+#register-form fieldset,
+#login-form fieldset {
+    border: none !important;    /* Xóa đường kẻ mảnh bao quanh */
+    margin: 0;
+    padding: 0;
+}
+
+/* Xóa đường kẻ đứt hoặc mảnh đi kèm với chữ Đăng Ký */
+#contact-form legend,
+#register-form legend,
+#login-form legend {
+    font-size: 26px;
+    font-weight: bold;
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 25px;
+    width: 100%;
+    display: block;
+    border: none !important;    /* Đảm bảo không có gạch chân hay viền bao quanh chữ */
+    padding: 0;
+}
+
+#contact-form table,
+#register-form table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#contact-form td,
+#register-form td {
+    padding: 10px 0;
+    vertical-align: middle;
+}
+
+/* ============================================================
+   10. BẢNG LỊCH HỌC (SCHEDULE TABLE)
+   ============================================================ */
+#schedule-table {
+  width: 100%;
+  max-width: 1000px;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  /* Đảm bảo bo góc bảng hoạt động */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#schedule-table thead {
+  background-color: #007bff;
+  /* Đầu bảng màu xanh dương */
+  color: white;
+}
+
+#schedule-table th,
+#schedule-table td {
+  padding: 16px 20px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Màu nền xen kẽ cho các hàng bảng */
+#schedule-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Hiệu ứng highlight khi di chuột vào từng dòng của bảng */
+#schedule-table tr:hover {
+  background-color: #eef5ff;
+  transition: background-color 0.3s ease;
+}

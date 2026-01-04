@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi-vn">
+
+<head>
+  <title>Dang Ky Thanh Vien</title>
+  <meta charset="UTF-8" />
+  <link href="images/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+  <link href="images/soup.png" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <a href="#">
+      <img src="images/mpchao.png" id="logo" alt="Logo" height="50" />
+    </a>
+    <nav>
+      <a href="trangchu.html">Trang Chủ</a>
+      <a href="tintuc.html">Tin tức</a>
+      <a href="menu.html">Menu</a>
+      <a href="lienhe.html">Liên hệ</a>
+      <a href="dangnhap.html">Đăng nhập</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="register-form" action="" method="post" enctype="multipart/form-data">
+      <fieldset>
+        <legend>Đăng Ký</legend>
+        <table>
+          <tr>
+            <td><label for="fullname"><b>Họ và tên:</b></label></td>
+            <td><input type="text" id="fullname" name="fullname" required></td>
+          </tr>
+          <tr>
+            <td><label for="phone"><b>Số điện thoại:</b></label></td>
+            <td><input type="tel" id="phone" name="phone" required pattern="\d+" title="Chỉ được nhập chữ số"
+                oninput="this.value = this.value.replace(/\D/g, '')" /></td>
+          </tr>
+          <tr>
+            <td><label for="address"><b>Địa chỉ giao hàng:</b></label></td>
+            <td><input type="text" id="address" name="address" required></td>
+          </tr>
+          <tr>
+            <td><label for="passwd"><b>Mật Khẩu:</b></label></td>
+            <td><input id="passwd" type="password" name="passwd" placeholder="Vui lòng nhập mật khẩu" required /></td>
+          </tr>
+          <tr>
+            <td><label for="repasswd"><b>Nhập lại mật khẩu:</b></label></td>
+            <td><input id="repasswd" type="password" name="repasswd" placeholder="Vui lòng nhập lại mật khẩu"
+                required /></td>
+          </tr>
+          <tr>
+            <td><b>Giới Tính</b></td>
+            <td>
+              <input id="male" type="radio" name="gender" value="Nam" required />
+              <label for="male">Nam</label>
+              <input id="female" type="radio" name="gender" value="Nữ" required />
+              <label for="female">Nữ</label>
+              <input id="other" type="radio" name="gender" value="Khác" required />
+              <label for="other">Khác</label>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="avatar"><b>Ảnh đại diện</b></label></td>
+            <td><input id="avatar" type="file" name="avatar" /></td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              Thông qua việc tạo tài khoản, bạn đồng ý với
+              <a href="#">Điều khoản & Quyền riêng tư của chúng tôi.</a>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <input type="reset" value="Hủy" />
+              <input type="submit" value="Đăng ký" />
+            </td>
+          </tr>
+        </table>
+      </fieldset>
+    </form>
+  </main>
+
+  <footer>
+    &#169; 2025 Bản quyền thuộc về MP.
+    <a href="zalo.com">0932865145</a> |
+    <a href="#logo">Về đầu trang</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
